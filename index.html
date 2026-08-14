@@ -1,1062 +1,793 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ma carte postale</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@600;700&family=Sacramento&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg:#0f0f23;--bg2:#171733;--fg:#e4e4f0;--muted:#6a6a90;
-            --accent:#e07a5f;--accent2:#c96a52;--card:#1f1f40;--border:#2e2e55;
-        }
-        *{box-sizing:border-box;margin:0;padding:0}
-        html,body{height:100%;height:100dvh;overflow:hidden}
-        body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--fg);
-            display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent;
-            touch-action:none;user-select:none}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cartes Postales</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&family=Poppins:wght@600&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f23;--bg2:#161630;--fg:#e4e4f0;--muted:#6a6a90;--accent:#e07a5f;--accent2:#c96a52;--card:#1c1c3a;--border:#2a2a50}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;height:100dvh;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent;user-select:none}
 
-        /* === EN-TÊTE === */
-        .hdr{display:flex;align-items:center;justify-content:space-between;
-            padding:6px 10px;background:var(--bg2);border-bottom:1px solid var(--border);
-            flex-shrink:0;z-index:20;min-height:48px}
-        .hdr-title{font-family:'Dancing Script',cursive;font-size:20px;font-weight:700;color:var(--accent)}
-        .hdr-acts{display:flex;gap:2px}
-        .h-btn{width:38px;height:38px;border:none;border-radius:8px;background:transparent;
-            color:var(--muted);font-size:14px;cursor:pointer;display:flex;align-items:center;
-            justify-content:center;transition:all .12s;flex-shrink:0}
-        .h-btn:hover,.h-btn:active{background:var(--card);color:var(--fg)}
-        .h-btn.on{color:var(--accent);background:rgba(224,122,95,.12)}
-        .h-btn.dl{background:var(--accent);color:#fff}
-        .h-btn.dl:active{background:var(--accent2)}
+/* HEADER */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:5px 10px;background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0;min-height:46px;z-index:20}
+.hdr-t{font-family:'Dancing Script',cursive;font-size:20px;font-weight:700;color:var(--accent)}
+.hdr-a{display:flex;gap:2px}
+.hb{width:38px;height:38px;border:none;border-radius:8px;background:0 0;color:var(--muted);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .1s}
+.hb:active{background:var(--card);color:var(--fg)}
+.hb.on{color:var(--accent);background:rgba(224,122,95,.12)}
+.hb.dl{background:var(--accent);color:#fff}.hb.dl:active{background:var(--accent2)}
 
-        /* === ZONE CARTE === */
-        .pc-area{flex:1;display:flex;align-items:center;justify-content:center;
-            overflow:hidden;padding:10px;position:relative;
-            background:radial-gradient(ellipse at 50% 40%,#181838 0%,var(--bg) 75%)}
-        .pc{position:relative;width:100%;max-width:540px;aspect-ratio:3/2;
-            background:#f5e6d3;border-radius:4px;box-shadow:0 6px 30px rgba(0,0,0,.5);
-            overflow:hidden;touch-action:none}
-        .pc-bg{position:absolute;inset:0;background-size:cover;background-position:center;
-            transition:opacity .3s}
-        .pc-elems{position:absolute;inset:0;overflow:visible}
-        .pc-mark{position:absolute;top:10px;right:10px;width:62px;height:62px;
-            border:3px solid rgba(0,0,0,.2);border-radius:50%;display:flex;flex-direction:column;
-            align-items:center;justify-content:center;transform:rotate(-12deg);
-            font-family:'Courier New',monospace;color:rgba(0,0,0,.2);
-            pointer-events:none;transition:opacity .2s;line-height:1.1}
-        .pc-mark span:first-child{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
-        .pc-mark span:last-child{font-size:7px}
-        .pc-mark.hide{opacity:0}
+/* ZONE CARTE */
+.ca{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px;position:relative;background:radial-gradient(ellipse at 50% 40%,#181838,var(--bg) 75%);touch-action:none}
+.pc{position:relative;width:100%;max-width:540px;aspect-ratio:3/2;background:#f5e6d3;border-radius:3px;box-shadow:0 6px 30px rgba(0,0,0,.5);overflow:visible;touch-action:none}
+.pc-bg{position:absolute;inset:0;background-size:cover;background-position:center;border-radius:3px}
+.pc-el{position:absolute;inset:0;overflow:visible;border-radius:3px}
+.pc-st{position:absolute;top:8px;right:8px;width:56px;height:56px;border:2.5px solid rgba(0,0,0,.15);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);font-family:'Courier New',monospace;color:rgba(0,0,0,.18);pointer-events:none;transition:opacity .2s;line-height:1.1}
+.pc-st span:first-child{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.pc-st span:last-child{font-size:6px}
+.pc-st.off{opacity:0}
 
-        /* === ÉLÉMENTS === */
-        .el{position:absolute;cursor:move;animation:elIn .18s ease-out;z-index:5;
-            touch-action:none;-webkit-user-select:none}
-        .el.sel{z-index:10}
-        .el.sel::after{content:'';position:absolute;inset:-4px;border:2px dashed var(--accent);
-            border-radius:6px;pointer-events:none}
-        @keyframes elIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+/* ELEMENTS */
+.el{position:absolute;cursor:move;z-index:5;touch-action:none;animation:elIn .15s ease-out}
+.el.sel{z-index:10}
+.el.sel::after{content:'';position:absolute;inset:-4px;border:2px dashed var(--accent);border-radius:5px;pointer-events:none}
+@keyframes elIn{from{opacity:0;transform:scale(.7) rotate(0deg)}to{opacity:1}}
 
-        /* Bulles */
-        .bbl{padding:10px 14px;min-width:60px;min-height:32px;position:relative;
-            display:inline-block;max-width:200px;word-wrap:break-word;text-align:center}
-        .bbl-round{background:#fff;border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-        .bbl-round::after{content:'';position:absolute;bottom:-10px;left:18px;
-            border:8px solid transparent;border-top-color:#fff}
-        .bbl-thought{background:#fff;border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-        .bbl-thought::after{content:'';position:absolute;bottom:-14px;left:22px;
-            width:10px;height:10px;background:#fff;border-radius:50%}
-        .bbl-thought::before{content:'';position:absolute;bottom:-24px;left:14px;
-            width:6px;height:6px;background:#fff;border-radius:50%}
-        .bbl-sharp{background:#fff;border:2.5px solid #333;border-radius:4px;
-            box-shadow:0 2px 8px rgba(0,0,0,.12);padding:8px 12px}
-        .bbl-sharp::after{content:'';position:absolute;bottom:-9px;right:18px;
-            border:7px solid transparent;border-top-color:#333}
-        .bbl-txt{font-size:14px;line-height:1.35;outline:none;color:#333;
-            font-family:'Dancing Script',cursive}
+/* BULLES */
+.bbl{padding:10px 14px;min-width:50px;min-height:28px;display:inline-block;max-width:180px;word-wrap:break-word;text-align:center;position:relative}
+.bbl-r{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.bbl-r::after{content:'';position:absolute;bottom:-9px;left:16px;border:7px solid transparent;border-top-color:#fff}
+.bbl-p{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.bbl-p::after{content:'';position:absolute;bottom:-12px;left:20px;width:9px;height:9px;background:#fff;border-radius:50%}
+.bbl-p::before{content:'';position:absolute;bottom:-21px;left:12px;width:5px;height:5px;background:#fff;border-radius:50%}
+.bbl-s{background:#fff;border:2px solid #333;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.1);padding:8px 12px}
+.bbl-s::after{content:'';position:absolute;bottom:-8px;right:16px;border:6px solid transparent;border-top-color:#333}
+.bbl-t{font-size:14px;line-height:1.3;outline:none;color:#333;font-family:'Dancing Script',cursive}
+.el-tx{white-space:pre-wrap;outline:none;text-shadow:0 1px 3px rgba(0,0,0,.12)}
 
-        /* Emoji sur la carte */
-        .el-emoji{line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
+/* BARRE FLOTTANTE */
+.fb{position:fixed;bottom:220px;left:50%;transform:translateX(-50%) translateY(8px);display:flex;gap:3px;padding:5px 7px;background:var(--card);border:1px solid var(--border);border-radius:11px;box-shadow:0 4px 20px rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:all .2s}
+.fb.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.fbb{width:36px;height:36px;border:none;border-radius:7px;background:0 0;color:var(--muted);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fbb:active{background:var(--accent);color:#fff}
+.fbb.dd:active{background:#e74c3c;color:#fff}
 
-        /* Texte libre */
-        .el-txt{white-space:pre-wrap;outline:none;text-shadow:0 1px 3px rgba(0,0,0,.15)}
+/* PANNEAU BAS */
+.bp{flex-shrink:0;background:var(--bg2);border-top:1px solid var(--border);z-index:30;display:flex;flex-direction:column;height:210px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0}
+.tab{flex:1;padding:7px 2px 5px;border:none;background:0 0;color:var(--muted);font-size:9px;font-family:'DM Sans',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:color .1s;border-bottom:2px solid transparent}
+.tab i{font-size:14px}
+.tab:active{background:var(--card)}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tc{flex:1;overflow:hidden;position:relative}
+.tp{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:7px 10px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.tp::-webkit-scrollbar{display:none}
 
-        /* === BARRE D'OUTILS ÉLÉMENT === */
-        .el-bar{position:fixed;bottom:210px;left:50%;transform:translateX(-50%) translateY(8px);
-            display:flex;gap:4px;padding:5px 8px;background:var(--card);border:1px solid var(--border);
-            border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.5);z-index:60;
-            opacity:0;pointer-events:none;transition:all .2s}
-        .el-bar.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-        .eb{width:36px;height:36px;border:none;border-radius:8px;background:transparent;
-            color:var(--muted);font-size:13px;cursor:pointer;display:flex;align-items:center;
-            justify-content:center;transition:all .1s}
-        .eb:active{background:var(--accent);color:#fff}
-        .eb.del:active{background:#e74c3c;color:#fff}
+.st{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:5px 0 5px}
+.st:first-child{margin-top:0}
 
-        /* === PANNEAU BAS === */
-        .bpanel{flex-shrink:0;background:var(--bg2);border-top:1px solid var(--border);
-            z-index:30;display:flex;flex-direction:column;
-            padding-bottom:env(safe-area-inset-bottom,0px)}
-        .tabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0}
-        .tab{flex:1;padding:8px 4px 6px;border:none;background:transparent;color:var(--muted);
-            font-size:9px;font-family:'DM Sans',sans-serif;cursor:pointer;display:flex;
-            flex-direction:column;align-items:center;gap:3px;transition:all .12s;
-            border-bottom:2px solid transparent}
-        .tab i{font-size:15px}
-        .tab:active{background:var(--card)}
-        .tab.on{color:var(--accent);border-bottom-color:var(--accent)}
-        .tpanels{flex:1;overflow:hidden;position:relative}
-        .tpan{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:8px 10px;
-            -webkit-overflow-scrolling:touch;scrollbar-width:none;
-            opacity:0;pointer-events:none;transition:opacity .15s}
-        .tpan::-webkit-scrollbar{display:none}
-        .tpan.on{opacity:1;pointer-events:auto}
+/* Couleurs */
+.cr{display:flex;gap:4px;flex-wrap:wrap}
+.cs{width:28px;height:28px;border-radius:5px;border:2px solid transparent;cursor:pointer;flex-shrink:0;transition:transform .08s}
+.cs:active{transform:scale(.88)}
+.cs.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--bg2)}
+.cc{width:28px;height:28px;border-radius:5px;border:2px dashed var(--border);background:0 0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:10px;flex-shrink:0}
+.cc:active{border-color:var(--accent);color:var(--accent)}
 
-        /* Sous-titres */
-        .stitle{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
-            color:var(--muted);margin:6px 0 6px;font-family:'DM Sans',sans-serif}
-        .stitle:first-child{margin-top:0}
+/* Photos */
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.pb{border-radius:5px;overflow:hidden;border:2px solid transparent;cursor:pointer;transition:transform .08s;aspect-ratio:3/2;background:var(--card)}
+.pb:active{transform:scale(.94)}
+.pb.on{border-color:var(--accent)}
+.pb img{width:100%;height:100%;object-fit:cover;display:block}
+.ub{width:100%;padding:8px;border:2px dashed var(--border);border-radius:7px;background:0 0;color:var(--muted);font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;font-family:'DM Sans',sans-serif}
+.ub:active{border-color:var(--accent);color:var(--accent)}
 
-        /* Couleurs fond */
-        .clr-row{display:flex;gap:5px;flex-wrap:wrap}
-        .clr-sw{width:30px;height:30px;border-radius:6px;border:2px solid transparent;
-            cursor:pointer;transition:all .1s;flex-shrink:0}
-        .clr-sw:active{transform:scale(.9)}
-        .clr-sw.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--bg2)}
-        .clr-cust{width:30px;height:30px;border-radius:6px;border:2px dashed var(--border);
-            background:transparent;cursor:pointer;display:flex;align-items:center;
-            justify-content:center;color:var(--muted);font-size:11px;flex-shrink:0;
-            transition:all .12s}
-        .clr-cust:active{border-color:var(--accent);color:var(--accent)}
+/* Filtres */
+.fr{display:flex;gap:4px;overflow-x:auto;touch-action:pan-x;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.fr::-webkit-scrollbar{display:none}
+.fb2{flex-shrink:0;width:54px;height:38px;border-radius:5px;overflow:hidden;border:2px solid transparent;cursor:pointer;transition:transform .08s;position:relative;background:var(--card)}
+.fb2:active{transform:scale(.94)}
+.fb2.on{border-color:var(--accent)}
+.fb2 img{width:100%;height:100%;object-fit:cover}
+.fb2 span{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.9);padding:1px 0}
 
-        /* Photos */
-        .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-        .ph-btn{border-radius:6px;overflow:hidden;border:2px solid transparent;
-            cursor:pointer;transition:all .12s;aspect-ratio:3/2;background:var(--card)}
-        .ph-btn:active{transform:scale(.95)}
-        .ph-btn.on{border-color:var(--accent)}
-        .ph-btn img{width:100%;height:100%;object-fit:cover;display:block}
-        .ph-btn .ph-load{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-            color:var(--muted);font-size:10px}
+/* Emojis */
+.eg{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.eb{aspect-ratio:1;border:none;border-radius:7px;background:0 0;font-size:21px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .08s,transform .08s}
+.eb:active{background:var(--card);transform:scale(.86)}
 
-        /* Upload */
-        .up-btn{width:100%;padding:10px;border:2px dashed var(--border);border-radius:8px;
-            background:transparent;color:var(--muted);font-size:12px;cursor:pointer;
-            display:flex;align-items:center;justify-content:center;gap:6px;transition:all .12s}
-        .up-btn:active{border-color:var(--accent);color:var(--accent)}
+/* Bulles panel */
+.bo{display:flex;gap:6px;margin-bottom:6px}
+.bob{flex:1;padding:10px 6px;border:2px solid var(--border);border-radius:8px;background:0 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:border-color .1s;color:var(--muted);font-family:'DM Sans',sans-serif}
+.bob:active{border-color:var(--accent);color:var(--accent)}
+.bob span{font-size:8px}
+.bi{width:36px;height:24px;background:#fff;position:relative;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.bi.t::after{content:'';position:absolute;bottom:-6px;left:8px;border:5px solid transparent;border-top-color:#fff}
+.bi.p{border-radius:10px}
+.bi.p::after{content:'';position:absolute;bottom:-9px;left:12px;width:7px;height:7px;background:#fff;border-radius:50%}
+.bi.p::before{content:'';position:absolute;bottom:-15px;left:6px;width:4px;height:4px;background:#fff;border-radius:50%}
+.bi.s{border-radius:2px;border:1.5px solid #333}
+.bi.s::after{content:'';position:absolute;bottom:-5px;right:8px;border:4px solid transparent;border-top-color:#333}
 
-        /* Filtres */
-        .flt-row{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-        .flt-row::-webkit-scrollbar{display:none}
-        .flt-btn{flex-shrink:0;width:60px;height:42px;border-radius:6px;overflow:hidden;
-            border:2px solid transparent;cursor:pointer;transition:all .1s;position:relative;
-            background:var(--card)}
-        .flt-btn:active{transform:scale(.95)}
-        .flt-btn.on{border-color:var(--accent)}
-        .flt-btn img{width:100%;height:100%;object-fit:cover}
-        .flt-btn span{position:absolute;bottom:1px;left:0;right:0;text-align:center;
-            font-size:6px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+/* Texte panel */
+.ti{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--fg);font-size:12px;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:6px}
+.ti:focus{border-color:var(--accent)}
+.fo{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:4px}
+.fob{padding:5px 8px;border:1px solid var(--border);border-radius:5px;background:0 0;color:var(--muted);font-size:11px;cursor:pointer;transition:all .08s}
+.fob:active{border-color:var(--accent);color:var(--accent)}
+.fob.on{border-color:var(--accent);color:var(--accent);background:rgba(224,122,95,.1)}
+.so{display:flex;gap:3px;margin-bottom:4px}
+.sb{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:0 0;color:var(--muted);font-size:10px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .08s}
+.sb:active{border-color:var(--accent);color:var(--accent)}
+.sb.on{border-color:var(--accent);color:var(--accent);background:rgba(224,122,95,.1)}
+.ab{width:100%;padding:9px;border:none;border-radius:7px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px}
+.ab:active{background:var(--accent2)}
 
-        /* Emojis */
-        .emo-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
-        .emo-btn{aspect-ratio:1;border:none;border-radius:8px;background:transparent;
-            font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;
-            transition:all .1s}
-        .emo-btn:active{background:var(--card);transform:scale(.88)}
+/* MODALE */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100}
+.mo.show{display:flex}
+.mb{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px;width:85%;max-width:300px}
+.mb label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:5px}
+.mi{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--fg);font-size:14px;outline:none;font-family:'DM Sans',sans-serif;margin-bottom:10px}
+.mi:focus{border-color:var(--accent)}
+.ma{display:flex;gap:6px;justify-content:flex-end}
+.meb{padding:6px 14px;border:1px solid var(--border);border-radius:6px;background:0 0;color:var(--fg);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.meb:active{background:var(--card)}
+.meb.pr{background:var(--accent);border-color:var(--accent);color:#fff}
+.meb.pr:active{background:var(--accent2)}
 
-        /* Bulles panel */
-        .bbl-opts{display:flex;gap:8px;margin-bottom:8px}
-        .bbl-opt{flex:1;padding:14px 8px;border:2px solid var(--border);border-radius:10px;
-            background:transparent;cursor:pointer;display:flex;flex-direction:column;
-            align-items:center;gap:6px;transition:all .12s;color:var(--muted)}
-        .bbl-opt:active{border-color:var(--accent);color:var(--accent)}
-        .bbl-opt .bbl-icon{font-size:24px}
-        .bbl-opt span{font-size:9px;font-family:'DM Sans',sans-serif}
+/* TOAST */
+.toast{position:fixed;top:52px;left:50%;transform:translateX(-50%) translateY(-12px);background:var(--card);border:1px solid var(--border);color:var(--fg);padding:7px 14px;border-radius:8px;font-size:11px;z-index:200;opacity:0;transition:all .25s;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-        /* Texte panel */
-        .txt-input{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;
-            background:var(--card);color:var(--fg);font-size:13px;font-family:'DM Sans',sans-serif;
-            outline:none;transition:border-color .12s}
-        .txt-input:focus{border-color:var(--accent)}
-        .font-opts{display:flex;gap:4px;flex-wrap:wrap}
-        .font-btn{padding:6px 10px;border:1px solid var(--border);border-radius:6px;
-            background:transparent;color:var(--muted);font-size:12px;cursor:pointer;
-            transition:all .1s}
-        .font-btn:active{border-color:var(--accent);color:var(--accent)}
-        .font-btn.on{border-color:var(--accent);color:var(--accent);background:rgba(224,122,95,.1)}
-        .sz-opts{display:flex;gap:4px}
-        .sz-btn{padding:5px 10px;border:1px solid var(--border);border-radius:6px;
-            background:transparent;color:var(--muted);font-size:11px;cursor:pointer;
-            font-family:'DM Sans',sans-serif;transition:all .1s}
-        .sz-btn:active{border-color:var(--accent);color:var(--accent)}
-        .sz-btn.on{border-color:var(--accent);color:var(--accent);background:rgba(224,122,95,.1)}
-        .add-btn{width:100%;padding:10px;border:none;border-radius:8px;
-            background:var(--accent);color:#fff;font-size:13px;font-weight:600;
-            cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .12s}
-        .add-btn:active{background:var(--accent2)}
+#hp{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
 
-        /* === MODALE ÉDITION TEXTE === */
-        .edit-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
-            display:flex;align-items:center;justify-content:center;z-index:100;
-            opacity:0;pointer-events:none;transition:opacity .2s}
-        .edit-ov.show{opacity:1;pointer-events:auto}
-        .edit-box{background:var(--card);border:1px solid var(--border);border-radius:14px;
-            padding:18px;width:85%;max-width:300px;transform:scale(.92);transition:transform .2s}
-        .edit-ov.show .edit-box{transform:scale(1)}
-        .edit-box label{font-size:11px;font-weight:700;color:var(--muted);
-            text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px}
-        .edit-inp{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;
-            background:var(--bg);color:var(--fg);font-size:14px;outline:none;
-            font-family:'DM Sans',sans-serif;margin-bottom:12px}
-        .edit-inp:focus{border-color:var(--accent)}
-        .edit-acts{display:flex;gap:6px;justify-content:flex-end}
-        .e-btn{padding:7px 16px;border:1px solid var(--border);border-radius:7px;
-            background:transparent;color:var(--fg);font-size:12px;cursor:pointer;
-            font-family:'DM Sans',sans-serif;transition:all .1s}
-        .e-btn:active{background:var(--card)}
-        .e-btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
-        .e-btn.pri:active{background:var(--accent2)}
-
-        /* === TOAST === */
-        .toast{position:fixed;top:56px;left:50%;transform:translateX(-50%) translateY(-14px);
-            background:var(--card);border:1px solid var(--border);color:var(--fg);
-            padding:8px 16px;border-radius:9px;font-size:12px;z-index:200;opacity:0;
-            transition:all .25s;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.4);
-            white-space:nowrap}
-        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-        #hiddenPicker{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
-
-        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-        @media(max-width:380px){
-            .emo-grid{grid-template-columns:repeat(6,1fr)}
-            .emo-btn{font-size:20px}
-            .photo-grid{grid-template-columns:repeat(3,1fr)}
-        }
-    </style>
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:360px){.eg{grid-template-columns:repeat(6,1fr)}.eb{font-size:19px}.pg{grid-template-columns:repeat(3,1fr)}.bp{height:190px}}
+</style>
 </head>
 <body>
 
-<!-- EN-TÊTE -->
 <header class="hdr">
-    <span class="hdr-title">Ma carte postale</span>
-    <div class="hdr-acts">
-        <button class="h-btn on" id="markBtn" onclick="toggleMark()" title="Tampon" aria-label="Tampon poste"><i class="fas fa-stamp"></i></button>
-        <button class="h-btn dl" onclick="exportPNG()" title="Telecharger" aria-label="Telecharger PNG"><i class="fas fa-download"></i></button>
-    </div>
+<span class="hdr-t">La nouvelle carte postale</span>
+<div class="hdr-a">
+<button class="hb on" id="stBtn" onclick="toggleStamp()" aria-label="Tampon"><i class="fas fa-stamp"></i></button>
+<button class="hb dl" onclick="exportPNG()" aria-label="Telecharger"><i class="fas fa-download"></i></button>
+</div>
 </header>
 
-<!-- ZONE CARTE POSTALE -->
-<main class="pc-area" id="pcArea">
-    <div class="pc" id="pc">
-        <div class="pc-bg" id="pcBg"></div>
-        <div class="pc-elems" id="pcElems"></div>
-        <div class="pc-mark" id="pcMark">
-            <span>POSTE</span>
-            <span id="markDate"></span>
-        </div>
-    </div>
+<main class="ca">
+<div class="pc" id="pc">
+<div class="pc-bg" id="pcBg"></div>
+<div class="pc-el" id="pcEl"></div>
+<div class="pc-st" id="pcSt"><span>POSTE</span><span id="stDt"></span></div>
+</div>
 </main>
 
-<!-- BARRE D'OUTILS ÉLÉMENT -->
-<div class="el-bar" id="elBar">
-    <button class="eb" onclick="scaleEl(1.25)" title="Agrandir" aria-label="Agrandir"><i class="fas fa-plus"></i></button>
-    <button class="eb" onclick="scaleEl(0.8)" title="Reduire" aria-label="Reduire"><i class="fas fa-minus"></i></button>
-    <button class="eb" onclick="rotateEl(15)" title="Tourner" aria-label="Tourner"><i class="fas fa-rotate-right"></i></button>
-    <button class="eb del" onclick="deleteEl()" title="Supprimer" aria-label="Supprimer"><i class="fas fa-trash"></i></button>
+<div class="fb" id="fbar">
+<button class="fbb" onclick="scaleEl(1.25)" aria-label="Agrandir"><i class="fas fa-plus"></i></button>
+<button class="fbb" onclick="scaleEl(0.8)" aria-label="Reduire"><i class="fas fa-minus"></i></button>
+<button class="fbb" onclick="rotEl(15)" aria-label="Tourner"><i class="fas fa-rotate-right"></i></button>
+<button class="fbb dd" onclick="delEl()" aria-label="Supprimer"><i class="fas fa-trash"></i></button>
 </div>
 
-<!-- PANNEAU BAS -->
-<div class="bpanel">
-    <nav class="tabs" aria-label="Onglets">
-        <button class="tab on" data-t="bg" onclick="switchTab('bg')"><i class="fas fa-image"></i><span>Fond</span></button>
-        <button class="tab" data-t="emoji" onclick="switchTab('emoji')"><i class="fas fa-face-smile"></i><span>Emojis</span></button>
-        <button class="tab" data-t="bubbles" onclick="switchTab('bubbles')"><i class="fas fa-comment-dots"></i><span>Bulles</span></button>
-        <button class="tab" data-t="text" onclick="switchTab('text')"><i class="fas fa-font"></i><span>Texte</span></button>
-    </nav>
-    <div class="tpanels">
-        <!-- FOND -->
-        <div class="tpan on" id="panBg">
-            <div class="stitle">Couleur unie</div>
-            <div class="clr-row" id="bgColors"></div>
-            <input type="color" id="hiddenPicker" value="#f5e6d3">
-            <div class="stitle">Bibliotheque photos</div>
-            <div class="photo-grid" id="photoGrid"></div>
-            <div class="stitle">Importer une photo</div>
-            <button class="up-btn" onclick="document.getElementById('fileIn').click()">
-                <i class="fas fa-cloud-arrow-up"></i> Choisir une photo
-            </button>
-            <input type="file" id="fileIn" accept="image/*" style="display:none">
-            <div class="stitle" id="fltTitle" style="display:none">Filtres</div>
-            <div class="flt-row" id="fltRow" style="display:none"></div>
-        </div>
-        <!-- EMOJIS -->
-        <div class="tpan" id="panEmoji"><div class="emo-grid" id="emoGrid"></div></div>
-        <!-- BULLES -->
-        <div class="tpan" id="panBubbles">
-            <div class="stitle">Style de bulle</div>
-            <div class="bbl-opts">
-                <button class="bbl-opt" onclick="addBubble('round')">
-                    <div class="bbl-icon" style="background:#fff;border-radius:50%;width:40px;height:30px;position:relative">
-                        <div style="position:absolute;bottom:-7px;left:10px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #fff"></div>
-                    </div><span>Ronde</span>
-                </button>
-                <button class="bbl-opt" onclick="addBubble('thought')">
-                    <div class="bbl-icon" style="display:flex;flex-direction:column;align-items:flex-start;gap:3px">
-                        <div style="background:#fff;border-radius:50%;width:40px;height:30px"></div>
-                        <div style="display:flex;gap:3px;margin-left:8px">
-                            <div style="background:#fff;border-radius:50%;width:10px;height:10px"></div>
-                            <div style="background:#fff;border-radius:50%;width:6px;height:6px"></div>
-                        </div>
-                    </div><span>Pensee</span>
-                </button>
-                <button class="bbl-opt" onclick="addBubble('sharp')">
-                    <div class="bbl-icon" style="background:#fff;border:2px solid #333;border-radius:4px;width:40px;height:30px;position:relative">
-                        <div style="position:absolute;bottom:-7px;right:10px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #333"></div>
-                    </div><span>BD</span>
-                </button>
-            </div>
-            <div class="stitle">Couleur de la bulle</div>
-            <div class="clr-row" id="bblColors"></div>
-        </div>
-        <!-- TEXTE -->
-        <div class="tpan" id="panText">
-            <div class="stitle">Votre texte</div>
-            <input class="txt-input" id="txtInput" type="text" placeholder="Ecrivez ici..." maxlength="80">
-            <div class="stitle">Police</div>
-            <div class="font-opts" id="fontOpts"></div>
-            <div class="stitle">Taille</div>
-            <div class="sz-opts" id="szOpts"></div>
-            <div class="stitle">Couleur</div>
-            <div class="clr-row" id="txtColors" style="margin-bottom:10px"></div>
-            <button class="add-btn" onclick="addTextEl()">Ajouter sur la carte</button>
-        </div>
-    </div>
+<div class="bp">
+<nav class="tabs">
+<button class="tab on" data-t="bg" onclick="swTab('bg')"><i class="fas fa-image"></i><span>Fond</span></button>
+<button class="tab" data-t="em" onclick="swTab('em')"><i class="fas fa-face-smile"></i><span>Emojis</span></button>
+<button class="tab" data-t="bb" onclick="swTab('bb')"><i class="fas fa-comment-dots"></i><span>Bulles</span></button>
+<button class="tab" data-t="tx" onclick="swTab('tx')"><i class="fas fa-font"></i><span>Texte</span></button>
+</nav>
+<div class="tc">
+<div class="tp" id="p-bg"></div>
+<div class="tp" id="p-em" style="display:none"></div>
+<div class="tp" id="p-bb" style="display:none"></div>
+<div class="tp" id="p-tx" style="display:none"></div>
+</div>
 </div>
 
-<!-- MODALE ÉDITION -->
-<div class="edit-ov" id="editOv">
-    <div class="edit-box">
-        <label>Modifier le texte</label>
-        <input class="edit-inp" id="editInp" type="text" maxlength="100">
-        <div class="edit-acts">
-            <button class="e-btn" onclick="closeEdit()">Annuler</button>
-            <button class="e-btn pri" onclick="confirmEdit()">OK</button>
-        </div>
-    </div>
+<div class="mo" id="editMo">
+<div class="mb">
+<label>Modifier le texte</label>
+<input class="mi" id="editIn" type="text" maxlength="100">
+<div class="ma">
+<button class="meb" onclick="closeEdit()">Annuler</button>
+<button class="meb pr" onclick="confirmEdit()">OK</button>
 </div>
+</div>
+</div>
+
+<input type="color" id="hp" value="#f5e6d3">
+<input type="file" id="fileIn" accept="image/*" style="display:none">
 
 <script>
 /* ============================================================
-   CARTES POSTALES — Créateur optimisé mobile
+   CARTES POSTALES — Créateur mobile
    ============================================================ */
 
 // === Données ===
-const BG_COLORS = [
-    '#f5e6d3','#e8d5b7','#fce4ec','#e3f2fd','#e8f5e9',
-    '#fff8e1','#f3e5f5','#d7ccc8','#fff3e0','#1a1a2e',
-    '#2c3e50','#0d1b2a','#fdf2e9','#eaecee','#f9e7e7'
-];
-
-const PHOTOS = [
-    {id:10},{id:15},{id:28},{id:29},{id:36},{id:37},
-    {id:42},{id:47},{id:54},{id:65},{id:66},{id:69},
-    {id:76},{id:82},{id:89},{id:96},{id:101},{id:106},
-    {id:129},{id:134},{id:137},{id:142},{id:155},{id:167}
-];
-
-const FILTERS = [
-    {name:'Aucun',css:'none'},
-    {name:'Sepia',css:'sepia(0.8)'},
-    {name:'N&B',css:'grayscale(1)'},
-    {name:'Vintage',css:'sepia(0.4) saturate(1.3) contrast(1.1)'},
-    {name:'Chaud',css:'saturate(1.4) brightness(1.05)'},
-    {name:'Froid',css:'saturate(0.8) brightness(1.05) hue-rotate(15deg)'},
-    {name:'Contraste',css:'contrast(1.4)'},
-    {name:'Flou',css:'blur(2px)'}
-];
-
-const EMOJIS = [
-    '😀','😊','😂','🥰','😍','😘','😎','🤗',
-    '🥳','😋','🤔','😅','😢','😭','🥺','😤',
-    '😡','🤩','🥹','😴','🐶','🐱','🐰','🦊',
-    '🐻','🐼','🐨','🦁','🐯','🐮','🐷','🐸',
-    '🦋','🐝','🐌','🦄','🐙','🐢','🐠','🦜',
-    '🌸','🌺','🌻','🌹','🌷','🍀','🌿','🌲',
-    '🌴','🌵','🍁','🍂','🌊','⛰️','🌈','☀️',
-    '🌙','⭐','❤️','💝','💖','💕','🫶','🤍',
-    '💗','💞','🏠','✈️','🚗','🚲','⛵','🎈',
-    '🎁','🎵','🎨','📸','☕','🎂','🍰','📮'
-];
-
-const BBL_COLORS = ['#ffffff','#fff8e7','#fffde7','#fce4ec','#e3f2fd','#e8f5e9','#f3e5f5','#000000'];
-
-const FONTS = [
-    {name:'Manuscrite',val:"'Dancing Script',cursive"},
-    {name:'Elégante',val:"'Playfair Display',serif"},
-    {name:'Moderne',val:"'Poppins',sans-serif"},
-    {name:'Fluide',val:"'Sacramento',cursive"}
-];
-
-const SIZES = [{l:'Petit',v:16},{l:'Moyen',v:24},{l:'Grand',v:36},{l:'Tres grand',v:48}];
-
-const TXT_COLORS = ['#000000','#333333','#ffffff','#e74c3c','#e07a5f','#f39c12','#27ae60','#2980b9','#8e44ad','#e91e63'];
+var BG_C = ['#f5e6d3','#e8d5b7','#fce4ec','#e3f2fd','#e8f5e9','#fff8e1','#f3e5f5','#d7ccc8','#fff3e0','#1a1a2e','#2c3e50','#0d1b2a','#fdf2e9','#eaecee','#f9e7e7'];
+var PHOTOS = [10,15,28,29,36,37,42,47,54,65,66,69,76,82,89,96,101,106,129,134,155,167];
+var FILTS = [{n:'Aucun',c:'none'},{n:'Sepia',c:'sepia(.8)'},{n:'N&B',c:'grayscale(1)'},{n:'Vintage',c:'sepia(.4) saturate(1.3) contrast(1.1)'},{n:'Chaud',c:'saturate(1.4) brightness(1.05)'},{n:'Froid',c:'saturate(.8) brightness(1.05) hue-rotate(15deg)'},{n:'Contraste',c:'contrast(1.4)'}];
+var EMOJIS = ['😀','😊','😂','🥰','😍','😘','😎','🤗','🥳','😋','🤔','😅','😢','😭','🥺','😤','😡','🤩','🥹','😴','🐶','🐱','🐰','🦊','🐻','🐼','🐨','🦁','🐯','🐮','🐷','🐸','🦋','🐝','🐌','🦄','🐙','🐢','🐠','🦜','🌸','🌺','🌻','🌹','🌷','🍀','🌿','🌲','🌴','🌵','🍁','🍂','🌊','⛰️','🌈','☀️','🌙','⭐','❤️','💝','💖','💕','🫶','🤍','💗','🏠','✈️','🚗','🚲','⛵','🎈','🎁','🎵','🎨','📸','☕','🎂','🍰','📮'];
+var BBL_C = ['#ffffff','#fff8e7','#fffde7','#fce4ec','#e3f2fd','#e8f5e9','#f3e5f5','#1a1a2e'];
+var FONTS = [{n:'Manuscrite',v:"'Dancing Script',cursive"},{n:'Elégante',v:"'Playfair Display',serif"},{n:'Moderne',v:"'Poppins',sans-serif"},{n:'Fluide',v:"'Sacramento',cursive"}];
+var SIZES = [{n:'Petit',v:16},{n:'Moyen',v:24},{n:'Grand',v:36},{n:'Très grand',v:48}];
+var TX_C = ['#000000','#333333','#ffffff','#c0392b','#e07a5f','#f39c12','#27ae60','#2980b9','#8e44ad','#e91e63'];
 
 // === État ===
-let els = [];           // éléments sur la carte
-let selId = null;       // id de l'élément sélectionné
-let bgType = 'color';   // 'color' | 'photo'
-let bgColor = '#f5e6d3';
-let bgImg = null;       // objet Image
-let bgFilter = 'none';
-let showMark = true;
-let bblColor = '#ffffff';
-let txtFont = FONTS[0].val;
-let txtSize = 24;
-let txtColor = '#000000';
-let dragSt = null;      // état du drag
-let hasMoved = false;
-let editCb = null;      // callback édition texte
-let idCounter = 0;
+var els = [];
+var selId = null;
+var bgType = 'color';
+var bgColor = '#f5e6d3';
+var bgImg = null;
+var bgFilter = 'none';
+var showSt = true;
+var bblClr = '#ffffff';
+var txFont = FONTS[0].v;
+var txSz = 24;
+var txClr = '#000000';
+var drag = null;
+var editId = null;
+var idC = 0;
+var lastTap = 0;
+var lastTapId = '';
 
-// === DOM ===
-const pc = document.getElementById('pc');
-const pcBg = document.getElementById('pcBg');
-const pcElems = document.getElementById('pcElems');
-const pcMark = document.getElementById('pcMark');
-const markBtn = document.getElementById('markBtn');
-const elBar = document.getElementById('elBar');
-const editOv = document.getElementById('editOv');
-const editInp = document.getElementById('editInp');
-
-// === Initialisation ===
+// === Init ===
 function init() {
-    // Date du tampon
-    const d = new Date();
-    document.getElementById('markDate').textContent =
-        d.getDate().toString().padStart(2,'0') + '.' +
-        (d.getMonth()+1).toString().padStart(2,'0') + '.' + d.getFullYear();
+    var d = new Date();
+    document.getElementById('stDt').textContent = pad(d.getDate()) + '.' + pad(d.getMonth()+1) + '.' + d.getFullYear();
 
-    buildBgColors();
-    buildPhotoGrid();
-    buildEmojiGrid();
-    buildBblColors();
-    buildFontOpts();
-    buildSzOpts();
-    buildTxtColors();
-    buildFilterRow();
+    buildBg();
+    buildEm();
+    buildBb();
+    buildTx();
+    applyBg();
 
-    // Sélecteur caché
-    document.getElementById('hiddenPicker').addEventListener('input', e => {
-        setBgColor(e.target.value);
-    });
-
-    // Upload fichier
-    document.getElementById('fileIn').addEventListener('change', e => {
-        const f = e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = ev => {
-            const img = new Image();
-            img.onload = () => { bgImg = img; bgType = 'photo'; applyBg(); showFilters(); };
+    document.getElementById('hp').addEventListener('input', function(e) { setBgClr(e.target.value); });
+    document.getElementById('fileIn').addEventListener('change', function(e) {
+        var f = e.target.files[0]; if (!f) return;
+        var r = new FileReader();
+        r.onload = function(ev) {
+            var img = new Image();
+            img.onload = function() { bgImg = img; bgType = 'photo'; bgFilter = 'none'; applyBg(); showFlt(); };
             img.src = ev.target.result;
         };
         r.readAsDataURL(f);
         e.target.value = '';
     });
 
-    // Clic sur la carte pour désélectionner
-    pcElems.addEventListener('pointerdown', e => {
-        if (e.target === pcElems) deselectAll();
+    document.getElementById('pcEl').addEventListener('click', function(e) {
+        if (e.target === this) desel();
     });
 
-    // Événements de drag globaux
-    document.addEventListener('pointermove', onDrag, {passive:false});
-    document.addEventListener('pointerup', endDrag);
-    document.addEventListener('pointercancel', endDrag);
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+    document.addEventListener('touchmove', onMove, {passive:false});
+    document.addEventListener('touchend', onUp);
+    document.addEventListener('touchcancel', onUp);
 
-    // Raccourcis clavier
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Delete' || e.key === 'Backspace') {
-            if (selId && document.activeElement.tagName !== 'INPUT') { deleteEl(); e.preventDefault(); }
-        }
-        if (e.key === 'Escape') { deselectAll(); closeEdit(); }
-    });
-
-    applyBg();
-}
-
-// === Construction des panneaux ===
-function buildBgColors() {
-    const row = document.getElementById('bgColors');
-    BG_COLORS.forEach(c => {
-        const d = document.createElement('div');
-        d.className = 'clr-sw' + (c === bgColor ? ' on' : '');
-        d.style.background = c;
-        if (c === '#ffffff' || c === '#fdf2e9' || c === '#eaecee' || c === '#f9e7e7' || c === '#fff8e1' || c === '#fff3e0' || c === '#fce4ec' || c === '#e3f2fd' || c === '#e8f5e9' || c === '#f3e5f5')
-            d.style.border = '2px solid ' + (c === bgColor ? 'var(--accent)' : 'var(--border)');
-        d.onclick = () => setBgColor(c);
-        row.appendChild(d);
-    });
-    // Bouton couleur personnalisée
-    const cust = document.createElement('button');
-    cust.className = 'clr-cust';
-    cust.innerHTML = '<i class="fas fa-palette"></i>';
-    cust.onclick = () => document.getElementById('hiddenPicker').click();
-    row.appendChild(cust);
-}
-
-function buildPhotoGrid() {
-    const grid = document.getElementById('photoGrid');
-    PHOTOS.forEach(p => {
-        const btn = document.createElement('button');
-        btn.className = 'ph-btn';
-        btn.dataset.pid = p.id;
-        btn.innerHTML = `<img src="https://picsum.photos/id/${p.id}/150/100" alt="Photo" loading="lazy" onerror="this.parentElement.innerHTML='<div class=ph-load><i class=fas fa-image></i></div>'">`;
-        btn.onclick = () => loadPhoto(p.id);
-        grid.appendChild(btn);
+    document.addEventListener('keydown', function(e) {
+        if ((e.key === 'Delete' || e.key === 'Backspace') && selId && document.activeElement.tagName !== 'INPUT') { delEl(); e.preventDefault(); }
+        if (e.key === 'Escape') { desel(); closeEdit(); }
     });
 }
 
-function buildEmojiGrid() {
-    const grid = document.getElementById('emoGrid');
-    EMOJIS.forEach(e => {
-        const btn = document.createElement('button');
-        btn.className = 'emo-btn';
-        btn.textContent = e;
-        btn.onclick = () => addEmojiEl(e);
-        grid.appendChild(btn);
-    });
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+// === Construction panneaux ===
+function buildBg() {
+    var h = '';
+    h += '<div class="st">Couleur unie</div><div class="cr" id="bgCr">';
+    for (var i = 0; i < BG_C.length; i++) {
+        var c = BG_C[i];
+        var bdr = isLight(c) ? 'border:2px solid ' + (c === bgColor ? 'var(--accent)' : 'var(--border)') : '';
+        h += '<div class="cs' + (c === bgColor ? ' on' : '') + '" style="background:' + c + ';' + bdr + '" data-hex="' + c + '" onclick="setBgClr(\'' + c + '\')"></div>';
+    }
+    h += '<button class="cc" onclick="document.getElementById(\'hp\').click()"><i class="fas fa-palette"></i></button></div>';
+
+    h += '<div class="st">Bibliothèque</div><div class="pg">';
+    for (var i = 0; i < PHOTOS.length; i++) {
+        h += '<button class="pb" data-pid="' + PHOTOS[i] + '" onclick="loadPh(' + PHOTOS[i] + ')"><img src="https://picsum.photos/id/' + PHOTOS[i] + '/120/80" alt="" loading="lazy" onerror="this.outerHTML=\'...\'"></button>';
+    }
+    h += '</div>';
+
+    h += '<div class="st">Importer une photo</div><button class="ub" onclick="document.getElementById(\'fileIn\').click()"><i class="fas fa-cloud-arrow-up"></i> Choisir une photo</button>';
+
+    h += '<div class="st" id="fltT" style="display:none">Filtres</div><div class="fr" id="fltR" style="display:none">';
+    for (var i = 0; i < FILTS.length; i++) {
+        var f = FILTS[i];
+        h += '<button class="fb2' + (i === 0 ? ' on' : '') + '" data-f="' + f.c + '" onclick="setFlt(\'' + f.c + '\',this)"><img src="https://picsum.photos/id/47/54/38" style="filter:' + f.c + '" alt="" loading="lazy"><span>' + f.n + '</span></button>';
+    }
+    h += '</div>';
+
+    document.getElementById('p-bg').innerHTML = h;
 }
 
-function buildBblColors() {
-    const row = document.getElementById('bblColors');
-    BBL_COLORS.forEach(c => {
-        const d = document.createElement('div');
-        d.className = 'clr-sw' + (c === bblColor ? ' on' : '');
-        d.style.background = c;
-        if (c === '#ffffff') d.style.border = '2px solid ' + (c === bblColor ? 'var(--accent)' : 'var(--border)');
-        d.onclick = () => { bblColor = c; row.querySelectorAll('.clr-sw').forEach(s => s.classList.remove('on')); d.classList.add('on'); };
-        row.appendChild(d);
-    });
+function buildEm() {
+    var h = '<div class="eg">';
+    for (var i = 0; i < EMOJIS.length; i++) {
+        h += '<button class="eb" onclick="addEm(\'' + EMOJIS[i] + '\')">' + EMOJIS[i] + '</button>';
+    }
+    h += '</div>';
+    document.getElementById('p-em').innerHTML = h;
 }
 
-function buildFontOpts() {
-    const row = document.getElementById('fontOpts');
-    FONTS.forEach((f, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'font-btn' + (i === 0 ? ' on' : '');
-        btn.style.fontFamily = f.val;
-        btn.textContent = f.name;
-        btn.onclick = () => {
-            txtFont = f.val;
-            row.querySelectorAll('.font-btn').forEach(b => b.classList.remove('on'));
-            btn.classList.add('on');
-        };
-        row.appendChild(btn);
-    });
+function buildBb() {
+    var h = '<div class="st">Style de bulle</div><div class="bo">';
+    h += '<button class="bob" onclick="addBb(\'r\')"><div class="bi t"></div><span>Ronde</span></button>';
+    h += '<button class="bob" onclick="addBb(\'p\')"><div class="bi p"></div><span>Pensée</span></button>';
+    h += '<button class="bob" onclick="addBb(\'s\')"><div class="bi s"></div><span>BD</span></button>';
+    h += '</div>';
+
+    h += '<div class="st">Couleur de la bulle</div><div class="cr" id="bbCr">';
+    for (var i = 0; i < BBL_C.length; i++) {
+        var c = BBL_C[i];
+        var bdr = (c === '#ffffff') ? 'border:2px solid ' + (c === bblClr ? 'var(--accent)' : 'var(--border)') : '';
+        h += '<div class="cs' + (c === bblClr ? ' on' : '') + '" style="background:' + c + ';' + bdr + '" onclick="setBblClr(\'' + c + '\',this)"></div>';
+    }
+    h += '</div>';
+    document.getElementById('p-bb').innerHTML = h;
 }
 
-function buildSzOpts() {
-    const row = document.getElementById('szOpts');
-    SIZES.forEach((s, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'sz-btn' + (i === 1 ? ' on' : '');
-        btn.textContent = s.l;
-        btn.onclick = () => {
-            txtSize = s.v;
-            row.querySelectorAll('.sz-btn').forEach(b => b.classList.remove('on'));
-            btn.classList.add('on');
-        };
-        row.appendChild(btn);
-    });
+function buildTx() {
+    var h = '<div class="st">Votre texte</div><input class="ti" id="txIn" type="text" placeholder="Écrivez ici..." maxlength="80">';
+
+    h += '<div class="st">Police</div><div class="fo" id="foR">';
+    for (var i = 0; i < FONTS.length; i++) {
+        h += '<button class="fob' + (i === 0 ? ' on' : '') + '" style="font-family:' + FONTS[i].v + '" onclick="setTxFont(\'' + FONTS[i].v + '\',this)">' + FONTS[i].n + '</button>';
+    }
+    h += '</div>';
+
+    h += '<div class="st">Taille</div><div class="so" id="szR">';
+    for (var i = 0; i < SIZES.length; i++) {
+        h += '<button class="sb' + (i === 1 ? ' on' : '') + '" onclick="setTxSz(' + SIZES[i].v + ',this)">' + SIZES[i].n + '</button>';
+    }
+    h += '</div>';
+
+    h += '<div class="st">Couleur</div><div class="cr" id="txCr">';
+    for (var i = 0; i < TX_C.length; i++) {
+        var c = TX_C[i];
+        var bdr = (c === '#ffffff') ? 'border:2px solid ' + (c === txClr ? 'var(--accent)' : 'var(--border)') : '';
+        h += '<div class="cs' + (c === txClr ? ' on' : '') + '" style="background:' + c + ';' + bdr + '" onclick="setTxClr(\'' + c + '\',this)"></div>';
+    }
+    h += '</div>';
+
+    h += '<button class="ab" onclick="addTx()">Ajouter sur la carte</button>';
+    document.getElementById('p-tx').innerHTML = h;
 }
 
-function buildTxtColors() {
-    const row = document.getElementById('txtColors');
-    TXT_COLORS.forEach(c => {
-        const d = document.createElement('div');
-        d.className = 'clr-sw' + (c === txtColor ? ' on' : '');
-        d.style.background = c;
-        if (c === '#ffffff') d.style.border = '2px solid ' + (c === txtColor ? 'var(--accent)' : 'var(--border)');
-        d.onclick = () => {
-            txtColor = c;
-            row.querySelectorAll('.clr-sw').forEach(s => s.classList.remove('on'));
-            d.classList.add('on');
-        };
-        row.appendChild(d);
-    });
-}
-
-function buildFilterRow() {
-    const row = document.getElementById('fltRow');
-    FILTERS.forEach(f => {
-        const btn = document.createElement('button');
-        btn.className = 'flt-btn' + (f.css === 'none' ? ' on' : '');
-        btn.dataset.flt = f.css;
-        // Mini aperçu avec une image de démonstration
-        btn.innerHTML = `<img src="https://picsum.photos/id/47/60/42" style="filter:${f.css}" alt="${f.name}" loading="lazy"><span>${f.name}</span>`;
-        btn.onclick = () => {
-            bgFilter = f.css;
-            applyBg();
-            row.querySelectorAll('.flt-btn').forEach(b => b.classList.remove('on'));
-            btn.classList.add('on');
-        };
-        row.appendChild(btn);
-    });
+function isLight(hex) {
+    var r = parseInt(hex.substr(1,2),16), g = parseInt(hex.substr(3,2),16), b = parseInt(hex.substr(5,2),16);
+    return (r*299 + g*587 + b*114) / 1000 > 180;
 }
 
 // === Onglets ===
-function switchTab(t) {
-    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-    document.querySelectorAll('.tpan').forEach(p => p.classList.remove('on'));
-    document.getElementById('pan' + t.charAt(0).toUpperCase() + t.slice(1)).classList.add('on');
+function swTab(t) {
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.toggle('on', tabs[i].getAttribute('data-t') === t);
+    }
+    var ids = ['p-bg','p-em','p-bb','p-tx'];
+    var map = {bg:'p-bg',em:'p-em',bb:'p-bb',tx:'p-tx'};
+    for (var i = 0; i < ids.length; i++) {
+        document.getElementById(ids[i]).style.display = (ids[i] === map[t]) ? 'block' : 'none';
+    }
 }
 
 // === Fond ===
-function setBgColor(c) {
+function setBgClr(c) {
     bgColor = c; bgType = 'color'; bgImg = null;
-    document.querySelectorAll('#bgColors .clr-sw').forEach(s => {
-        s.classList.toggle('on', rgbMatch(s.style.background, c));
-    });
-    hideFilters();
-    applyBg();
+    var swatches = document.querySelectorAll('#bgCr .cs');
+    for (var i = 0; i < swatches.length; i++) {
+        swatches[i].classList.toggle('on', swatches[i].getAttribute('data-hex') === c);
+    }
+    hideFlt(); applyBg();
 }
 
-function rgbMatch(style, hex) {
-    // Comparaison approximative
-    const d = document.createElement('div');
-    d.style.color = hex;
-    document.body.appendChild(d);
-    const comp = getComputedStyle(d).color;
-    document.body.removeChild(d);
-    const d2 = document.createElement('div');
-    d2.style.color = style;
-    document.body.appendChild(d2);
-    const comp2 = getComputedStyle(d2).color;
-    document.body.removeChild(d2);
-    return comp === comp2;
-}
+function loadPh(pid) {
+    document.getElementById('pcBg').style.opacity = '0.3';
+    var btns = document.querySelectorAll('.pb');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
+    var active = document.querySelector('.pb[data-pid="' + pid + '"]');
+    if (active) active.classList.add('on');
 
-function loadPhoto(pid) {
-    const bg = pcBg;
-    bg.style.opacity = '0.4';
-    document.querySelectorAll('.ph-btn').forEach(b => b.classList.remove('on'));
-    document.querySelector(`.ph-btn[data-pid="${pid}"]`)?.classList.add('on');
-
-    const img = new Image();
+    var img = new Image();
     img.crossOrigin = 'anonymous';
-    img.onload = () => {
+    img.onload = function() {
         bgImg = img; bgType = 'photo'; bgFilter = 'none';
-        applyBg(); showFilters();
-        bg.style.opacity = '1';
+        applyBg(); showFlt();
+        document.getElementById('pcBg').style.opacity = '1';
     };
-    img.onerror = () => { bg.style.opacity = '1'; toast('Erreur de chargement'); };
-    img.src = `https://picsum.photos/id/${pid}/800/533`;
+    img.onerror = function() { document.getElementById('pcBg').style.opacity = '1'; toast('Erreur de chargement'); };
+    img.src = 'https://picsum.photos/id/' + pid + '/800/533';
 }
 
 function applyBg() {
+    var bg = document.getElementById('pcBg');
     if (bgType === 'color') {
-        pcBg.style.backgroundImage = 'none';
-        pcBg.style.backgroundColor = bgColor;
-        pcBg.style.filter = 'none';
+        bg.style.backgroundImage = 'none';
+        bg.style.backgroundColor = bgColor;
+        bg.style.filter = 'none';
     } else if (bgType === 'photo' && bgImg) {
-        pcBg.style.backgroundColor = 'transparent';
-        pcBg.style.backgroundImage = `url(${bgImg.src})`;
-        pcBg.style.filter = bgFilter;
+        bg.style.backgroundColor = 'transparent';
+        bg.style.backgroundImage = 'url(' + bgImg.src + ')';
+        bg.style.filter = bgFilter;
     }
 }
 
-function showFilters() {
-    document.getElementById('fltTitle').style.display = '';
-    document.getElementById('fltRow').style.display = '';
+function setFlt(c, btn) {
+    bgFilter = c; applyBg();
+    var btns = document.querySelectorAll('#fltR .fb2');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
+    if (btn) btn.classList.add('on');
 }
-function hideFilters() {
-    document.getElementById('fltTitle').style.display = 'none';
-    document.getElementById('fltRow').style.display = 'none';
-}
+function showFlt() { document.getElementById('fltT').style.display = ''; document.getElementById('fltR').style.display = ''; }
+function hideFlt() { document.getElementById('fltT').style.display = 'none'; document.getElementById('fltR').style.display = 'none'; }
 
-// === Tampon poste ===
-function toggleMark() {
-    showMark = !showMark;
-    pcMark.classList.toggle('hide', !showMark);
-    markBtn.classList.toggle('on', showMark);
-}
-
-// === Ajout d'éléments ===
-function addEmojiEl(emoji) {
-    const el = { id: 'el' + (idCounter++), type: 'emoji', emoji, x: 0, y: 0, scale: 1, rot: 0, fontSize: 48 };
-    el.x = (pc.offsetWidth - 48) / 2;
-    el.y = (pc.offsetHeight - 48) / 2;
-    els.push(el);
-    renderEl(el);
-    selectEl(el.id);
-    vib(5);
-}
-
-function addBubble(style) {
-    const el = { id: 'el' + (idCounter++), type: 'bubble', style, text: 'Votre texte', x: 0, y: 0, scale: 1, rot: 0, bgColor: bblColor, color: '#333', font: "'Dancing Script',cursive", fontSize: 14 };
-    el.x = (pc.offsetWidth - 140) / 2;
-    el.y = (pc.offsetHeight - 60) / 2;
-    els.push(el);
-    renderEl(el);
-    selectEl(el.id);
-    vib(5);
-    // Ouvrir l'édition immédiatement
-    setTimeout(() => openEdit(el.id), 200);
-}
-
-function addTextEl() {
-    const txt = document.getElementById('txtInput').value.trim();
-    if (!txt) { toast('Ecrivez un texte d\'abord'); return; }
-    const el = { id: 'el' + (idCounter++), type: 'text', text: txt, x: 0, y: 0, scale: 1, rot: 0, color: txtColor, font: txtFont, fontSize: txtSize };
-    el.x = (pc.offsetWidth - txt.length * txtSize * 0.4) / 2;
-    el.y = (pc.offsetHeight - txtSize) / 2;
-    els.push(el);
-    renderEl(el);
-    selectEl(el.id);
-    document.getElementById('txtInput').value = '';
-    vib(5);
-}
-
-// === Rendu des éléments dans le DOM ===
-function renderEl(el) {
-    const div = document.createElement('div');
-    div.className = 'el';
-    div.dataset.id = el.id;
-    div.style.left = el.x + 'px';
-    div.style.top = el.y + 'px';
-    div.style.transform = `rotate(${el.rot}deg) scale(${el.scale})`;
-
-    if (el.type === 'emoji') {
-        div.classList.add('el-emoji');
-        div.textContent = el.emoji;
-        div.style.fontSize = el.fontSize + 'px';
-    } else if (el.type === 'bubble') {
-        const bbl = document.createElement('div');
-        bbl.className = 'bbl bbl-' + el.style;
-        bbl.style.background = el.bgColor;
-        if (el.style === 'sharp') bbl.style.borderColor = '#333';
-        const txt = document.createElement('span');
-        txt.className = 'bbl-txt';
-        txt.style.color = el.color;
-        txt.style.fontFamily = el.font;
-        txt.textContent = el.text;
-        bbl.appendChild(txt);
-        div.appendChild(bbl);
-    } else if (el.type === 'text') {
-        const span = document.createElement('span');
-        span.className = 'el-txt';
-        span.style.color = el.color;
-        span.style.fontFamily = el.font;
-        span.style.fontSize = el.fontSize + 'px';
-        span.textContent = el.text;
-        div.appendChild(span);
-    }
-
-    // Pointer events pour drag
-    div.addEventListener('pointerdown', e => startDrag(e, el.id));
-
-    // Double tap pour éditer
-    let lastTap = 0;
-    div.addEventListener('pointerup', e => {
-        const now = Date.now();
-        if (now - lastTap < 350 && (el.type === 'bubble' || el.type === 'text')) {
-            if (!hasMoved) openEdit(el.id);
-        }
-        lastTap = now;
-    });
-
-    pcElems.appendChild(div);
+// === Tampon ===
+function toggleStamp() {
+    showSt = !showSt;
+    document.getElementById('pcSt').classList.toggle('off', !showSt);
+    document.getElementById('stBtn').classList.toggle('on', showSt);
 }
 
 // === Sélection ===
-function selectEl(id) {
+function sel(id) {
     selId = id;
-    pcElems.querySelectorAll('.el').forEach(d => d.classList.toggle('sel', d.dataset.id === id));
-    elBar.classList.add('show');
+    var doms = document.querySelectorAll('.el');
+    for (var i = 0; i < doms.length; i++) doms[i].classList.toggle('sel', doms[i].getAttribute('data-id') === id);
+    document.getElementById('fbar').classList.add('show');
 }
-function deselectAll() {
+function desel() {
     selId = null;
-    pcElems.querySelectorAll('.el').forEach(d => d.classList.remove('sel'));
-    elBar.classList.remove('show');
+    var doms = document.querySelectorAll('.el');
+    for (var i = 0; i < doms.length; i++) doms[i].classList.remove('sel');
+    document.getElementById('fbar').classList.remove('show');
 }
 
-// === Actions sur l'élément ===
-function scaleEl(factor) {
-    const el = els.find(e => e.id === selId);
-    if (!el) return;
-    el.scale = Math.max(0.3, Math.min(4, el.scale * factor));
-    const dom = pcElems.querySelector(`[data-id="${el.id}"]`);
-    if (dom) dom.style.transform = `rotate(${el.rot}deg) scale(${el.scale})`;
+// === Actions élément ===
+function scaleEl(f) {
+    var el = findEl(selId); if (!el) return;
+    el.sc = Math.max(0.3, Math.min(4, el.sc * f));
+    var dom = document.getElementById('d-' + el.id);
+    if (dom) dom.style.transform = 'rotate(' + el.rot + 'deg) scale(' + el.sc + ')';
     vib(3);
 }
-
-function rotateEl(deg) {
-    const el = els.find(e => e.id === selId);
-    if (!el) return;
-    el.rot = (el.rot + deg) % 360;
-    const dom = pcElems.querySelector(`[data-id="${el.id}"]`);
-    if (dom) dom.style.transform = `rotate(${el.rot}deg) scale(${el.scale})`;
+function rotEl(d) {
+    var el = findEl(selId); if (!el) return;
+    el.rot = (el.rot + d) % 360;
+    var dom = document.getElementById('d-' + el.id);
+    if (dom) dom.style.transform = 'rotate(' + el.rot + 'deg) scale(' + el.sc + ')';
     vib(3);
 }
-
-function deleteEl() {
+function delEl() {
     if (!selId) return;
-    const dom = pcElems.querySelector(`[data-id="${selId}"]`);
+    var dom = document.getElementById('d-' + selId);
     if (dom) dom.remove();
-    els = els.filter(e => e.id !== selId);
-    deselectAll();
-    vib(10);
+    var newEls = [];
+    for (var i = 0; i < els.length; i++) { if (els[i].id !== selId) newEls.push(els[i]); }
+    els = newEls;
+    desel(); vib(10);
+}
+
+// === Ajout éléments ===
+function addEm(emoji) {
+    var pc = document.getElementById('pc');
+    var el = {id:'e'+(idC++), type:'em', em:emoji, x:(pc.offsetWidth-48)/2, y:(pc.offsetHeight-48)/2, sc:1, rot:0, fs:48};
+    els.push(el); mkDom(el); sel(el.id); vib(5);
+}
+
+function addBb(style) {
+    var pc = document.getElementById('pc');
+    var el = {id:'e'+(idC++), type:'bb', st:style, text:'Votre texte', x:(pc.offsetWidth-140)/2, y:(pc.offsetHeight-60)/2, sc:1, rot:0, bg:bblClr, clr:'#333', font:"'Dancing Script',cursive", fs:14};
+    els.push(el); mkDom(el); sel(el.id); vib(5);
+    setTimeout(function() { openEdit(el.id); }, 200);
+}
+
+function addTx() {
+    var txt = document.getElementById('txIn').value.trim();
+    if (!txt) { toast('Écrivez un texte d\'abord'); return; }
+    var pc = document.getElementById('pc');
+    var el = {id:'e'+(idC++), type:'tx', text:txt, x:20, y:(pc.offsetHeight-txSz)/2, sc:1, rot:0, clr:txClr, font:txFont, fs:txSz};
+    els.push(el); mkDom(el); sel(el.id);
+    document.getElementById('txIn').value = '';
+    vib(5);
+}
+
+// === Création DOM ===
+function mkDom(el) {
+    var div = document.createElement('div');
+    div.className = 'el';
+    div.id = 'd-' + el.id;
+    div.setAttribute('data-id', el.id);
+    div.style.left = el.x + 'px';
+    div.style.top = el.y + 'px';
+    div.style.transform = 'rotate(' + el.rot + 'deg) scale(' + el.sc + ')';
+
+    if (el.type === 'em') {
+        div.textContent = el.em;
+        div.style.fontSize = el.fs + 'px';
+        div.style.lineHeight = '1';
+        div.style.filter = 'drop-shadow(0 1px 2px rgba(0,0,0,.2))';
+    } else if (el.type === 'bb') {
+        var bbl = document.createElement('div');
+        bbl.className = 'bbl bbl-' + el.st;
+        bbl.style.background = el.bg;
+        if (el.st === 's') bbl.style.borderColor = '#333';
+        var sp = document.createElement('span');
+        sp.className = 'bbl-t';
+        sp.style.color = el.clr;
+        sp.style.fontFamily = el.font;
+        sp.textContent = el.text;
+        bbl.appendChild(sp);
+        div.appendChild(bbl);
+    } else if (el.type === 'tx') {
+        var sp = document.createElement('span');
+        sp.className = 'el-tx';
+        sp.style.color = el.clr;
+        sp.style.fontFamily = el.font;
+        sp.style.fontSize = el.fs + 'px';
+        sp.textContent = el.text;
+        div.appendChild(sp);
+    }
+
+    div.addEventListener('mousedown', function(e) { startDrag(e, el.id); });
+    div.addEventListener('touchstart', function(e) { startDrag(e, el.id); }, {passive:false});
+
+    // Double tap pour éditer
+    div.addEventListener('mouseup', function() { handleTap(el); });
+    div.addEventListener('touchend', function() { handleTap(el); });
+
+    document.getElementById('pcEl').appendChild(div);
+}
+
+function handleTap(el) {
+    if (drag && drag.moved) return;
+    var now = Date.now();
+    if (now - lastTap < 400 && lastTapId === el.id && (el.type === 'bb' || el.type === 'tx')) {
+        openEdit(el.id);
+        lastTap = 0; lastTapId = '';
+        return;
+    }
+    lastTap = now; lastTapId = el.id;
 }
 
 // === Drag ===
 function startDrag(e, id) {
-    e.preventDefault();
-    e.stopPropagation();
-    selectEl(id);
-    hasMoved = false;
-
-    const el = els.find(e => e.id === id);
-    if (!el) return;
-
-    dragSt = {
-        id,
-        startX: e.clientX,
-        startY: e.clientY,
-        origX: el.x,
-        origY: el.y
-    };
-
-    // Capturer le pointeur pour le suivi même hors de l'élément
-    e.target.setPointerCapture?.(e.pointerId);
+    e.preventDefault(); e.stopPropagation();
+    sel(id);
+    var el = findEl(id); if (!el) return;
+    var cx, cy;
+    if (e.touches && e.touches.length > 0) { cx = e.touches[0].clientX; cy = e.touches[0].clientY; }
+    else { cx = e.clientX; cy = e.clientY; }
+    drag = {id:id, sx:cx, sy:cy, ox:el.x, oy:el.y, moved:false};
 }
 
-function onDrag(e) {
-    if (!dragSt) return;
+function onMove(e) {
+    if (!drag) return;
     e.preventDefault();
-
-    const dx = e.clientX - dragSt.startX;
-    const dy = e.clientY - dragSt.startY;
-
-    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) hasMoved = true;
-
-    const el = els.find(e => e.id === dragSt.id);
-    if (!el) return;
-
-    el.x = Math.max(-20, Math.min(pc.offsetWidth - 20, dragSt.origX + dx));
-    el.y = Math.max(-20, Math.min(pc.offsetHeight - 20, dragSt.origY + dy));
-
-    const dom = pcElems.querySelector(`[data-id="${el.id}"]`);
+    var cx, cy;
+    if (e.touches && e.touches.length > 0) { cx = e.touches[0].clientX; cy = e.touches[0].clientY; }
+    else { cx = e.clientX; cy = e.clientY; }
+    var dx = cx - drag.sx, dy = cy - drag.sy;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) drag.moved = true;
+    var el = findEl(drag.id); if (!el) return;
+    var pc = document.getElementById('pc');
+    el.x = Math.max(-20, Math.min(pc.offsetWidth - 20, drag.ox + dx));
+    el.y = Math.max(-20, Math.min(pc.offsetHeight - 20, drag.oy + dy));
+    var dom = document.getElementById('d-' + el.id);
     if (dom) { dom.style.left = el.x + 'px'; dom.style.top = el.y + 'px'; }
 }
 
-function endDrag() {
-    dragSt = null;
-}
+function onUp() { drag = null; }
 
 // === Édition texte ===
 function openEdit(id) {
-    const el = els.find(e => e.id === id);
-    if (!el) return;
-    editCb = (txt) => {
-        el.text = txt;
-        const dom = pcElems.querySelector(`[data-id="${id}"]`);
-        if (dom) {
-            const txtEl = dom.querySelector('.bbl-txt') || dom.querySelector('.el-txt');
-            if (txtEl) txtEl.textContent = txt;
-        }
-    };
-    editInp.value = el.text || '';
-    editOv.classList.add('show');
-    setTimeout(() => { editInp.focus(); editInp.select(); }, 100);
+    var el = findEl(id); if (!el) return;
+    editId = id;
+    document.getElementById('editIn').value = el.text || '';
+    document.getElementById('editMo').classList.add('show');
+    setTimeout(function() { var inp = document.getElementById('editIn'); inp.focus(); inp.select(); }, 100);
 }
-
 function confirmEdit() {
-    if (editCb) editCb(editInp.value);
+    var el = findEl(editId); if (!el) { closeEdit(); return; }
+    el.text = document.getElementById('editIn').value;
+    var dom = document.getElementById('d-' + editId);
+    if (dom) {
+        var sp = dom.querySelector('.bbl-t') || dom.querySelector('.el-tx');
+        if (sp) sp.textContent = el.text;
+    }
     closeEdit();
 }
+function closeEdit() { document.getElementById('editMo').classList.remove('show'); editId = null; }
+document.getElementById('editMo').addEventListener('click', function(e) { if (e.target === this) closeEdit(); });
+document.getElementById('editIn').addEventListener('keydown', function(e) { if (e.key === 'Enter') confirmEdit(); });
 
-function closeEdit() {
-    editOv.classList.remove('show');
-    editCb = null;
+// === Sélecteurs panneau ===
+function setBblClr(c, btn) {
+    bblClr = c;
+    var swatches = document.querySelectorAll('#bbCr .cs');
+    for (var i = 0; i < swatches.length; i++) swatches[i].classList.remove('on');
+    if (btn) btn.classList.add('on');
 }
-
-editOv.addEventListener('click', e => { if (e.target === editOv) closeEdit(); });
-editInp.addEventListener('keydown', e => { if (e.key === 'Enter') confirmEdit(); });
+function setTxFont(f, btn) {
+    txFont = f;
+    var btns = document.querySelectorAll('#foR .fob');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
+    if (btn) btn.classList.add('on');
+}
+function setTxSz(s, btn) {
+    txSz = s;
+    var btns = document.querySelectorAll('#szR .sb');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
+    if (btn) btn.classList.add('on');
+}
+function setTxClr(c, btn) {
+    txClr = c;
+    var swatches = document.querySelectorAll('#txCr .cs');
+    for (var i = 0; i < swatches.length; i++) swatches[i].classList.remove('on');
+    if (btn) btn.classList.add('on');
+}
 
 // === Export PNG ===
 function exportPNG() {
-    const W = 1500, H = 1000;
-    const canvas = document.createElement('canvas');
+    var W = 1500, H = 1000;
+    var canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
-    const ctx = canvas.getContext('2d');
-    const sx = W / pc.offsetWidth;
-    const sy = H / pc.offsetHeight;
+    var ctx = canvas.getContext('2d');
+    var pc = document.getElementById('pc');
+    var sx = W / pc.offsetWidth, sy = H / pc.offsetHeight;
 
     // Fond
     if (bgType === 'color') {
         ctx.fillStyle = bgColor;
         ctx.fillRect(0, 0, W, H);
-    } else if (bgType === 'photo' && bgImg) {
-        ctx.filter = bgFilter === 'none' ? 'none' : bgFilter;
-        // Cover fit
-        const ir = bgImg.width / bgImg.height;
-        const cr = W / H;
-        let dw, dh, dx, dy;
+    } else if (bgType === 'photo' && bgImg && bgImg.complete) {
+        try { ctx.filter = bgFilter === 'none' ? 'none' : bgFilter; } catch(er) {}
+        var ir = bgImg.width / bgImg.height, cr = W / H;
+        var dw, dh, dx, dy;
         if (ir > cr) { dh = H; dw = H * ir; dx = (W - dw) / 2; dy = 0; }
         else { dw = W; dh = W / ir; dx = 0; dy = (H - dh) / 2; }
         ctx.drawImage(bgImg, dx, dy, dw, dh);
-        ctx.filter = 'none';
+        try { ctx.filter = 'none'; } catch(er) {}
     }
 
     // Tampon
-    if (showMark) {
+    if (showSt) {
         ctx.save();
-        ctx.translate(W - 90 * sx, 80 * sy);
+        ctx.translate(W - 80 * sx, 70 * sy);
         ctx.rotate(-12 * Math.PI / 180);
-        ctx.strokeStyle = 'rgba(0,0,0,0.2)';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(0, 0, 45 * Math.min(sx, sy), 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(0,0,0,0.2)';
-        ctx.font = `bold ${12 * Math.min(sx, sy)}px 'Courier New', monospace`;
+        ctx.strokeStyle = 'rgba(0,0,0,0.15)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, 0, 40 * Math.min(sx,sy), 0, Math.PI*2); ctx.stroke();
+        ctx.fillStyle = 'rgba(0,0,0,0.15)';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('POSTE', 0, -5 * Math.min(sx, sy));
-        ctx.font = `${8 * Math.min(sx, sy)}px 'Courier New', monospace`;
-        const d = new Date();
-        ctx.fillText(d.getDate().toString().padStart(2,'0') + '.' + (d.getMonth()+1).toString().padStart(2,'0') + '.' + d.getFullYear(), 0, 10 * Math.min(sx, sy));
+        ctx.font = 'bold ' + (11 * Math.min(sx,sy)) + 'px "Courier New",monospace';
+        ctx.fillText('POSTE', 0, -5 * Math.min(sx,sy));
+        ctx.font = (7 * Math.min(sx,sy)) + 'px "Courier New",monospace';
+        var d = new Date();
+        ctx.fillText(pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear(), 0, 9 * Math.min(sx,sy));
         ctx.restore();
-    }
-
-    // Polyfill roundRect si nécessaire
-    if (!ctx.roundRect) {
-        CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
-            if (typeof r === 'number') r = {tl:r,tr:r,br:r,bl:r};
-            const tl=r.tl||0,tr=r.tr||0,br=r.br||0,bl=r.bl||0;
-            this.moveTo(x+tl,y);
-            this.lineTo(x+w-tr,y); this.arcTo(x+w,y,x+w,y+tr,tr);
-            this.lineTo(x+w,y+h-br); this.arcTo(x+w,y+h,x+w-br,y+h,br);
-            this.lineTo(x+bl,y+h); this.arcTo(x,y+h,x,y+h-bl,bl);
-            this.lineTo(x,y+tl); this.arcTo(x,y,x+tl,y,tl);
-            this.closePath();
-        };
     }
 
     // Éléments
-    els.forEach(el => {
-        const dom = pcElems.querySelector(`[data-id="${el.id}"]`);
-        if (!dom) return;
+    for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        var dom = document.getElementById('d-' + el.id);
+        if (!dom) continue;
         ctx.save();
-
-        const cx_ = (el.x + dom.offsetWidth / 2) * sx;
-        const cy_ = (el.y + dom.offsetHeight / 2) * sy;
+        var cx_ = (el.x + dom.offsetWidth / 2) * sx;
+        var cy_ = (el.y + dom.offsetHeight / 2) * sy;
         ctx.translate(cx_, cy_);
         ctx.rotate(el.rot * Math.PI / 180);
-        ctx.scale(el.scale, el.scale);
+        ctx.scale(el.sc, el.sc);
 
-        if (el.type === 'emoji') {
-            ctx.font = `${el.fontSize * sx}px serif`;
+        if (el.type === 'em') {
+            ctx.font = el.fs * sx + 'px serif';
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText(el.emoji, 0, 0);
-        } else if (el.type === 'bubble') {
-            const bw = dom.offsetWidth * sx;
-            const bh = dom.offsetHeight * sy;
-            const bbl = dom.querySelector('.bbl');
-            const tailH = el.style === 'round' ? 12 : el.style === 'thought' ? 20 : 9;
-            const totalH = bh + tailH * sy;
+            ctx.fillText(el.em, 0, 0);
+        } else if (el.type === 'bb') {
+            var bw = dom.offsetWidth * sx, bh = dom.offsetHeight * sy;
+            var bbl = dom.querySelector('.bbl');
+            var tailH = el.st === 'r' ? 10 : el.st === 'p' ? 18 : 8;
+            var totalH = bh + tailH * sy;
+            var rad = el.st === 's' ? 3 * sx : 16 * sx;
 
-            // Fond de la bulle
-            ctx.fillStyle = el.bgColor;
-            const r = el.style === 'sharp' ? 4 * sx : 18 * sx;
-            ctx.beginPath();
-            ctx.roundRect(-bw/2, -totalH/2, bw, bh, r);
+            ctx.fillStyle = el.bg;
+            drawRR(ctx, -bw/2, -totalH/2, bw, bh, rad);
             ctx.fill();
-
-            if (el.style === 'sharp') {
-                ctx.strokeStyle = '#333333';
-                ctx.lineWidth = 2.5 * sx;
-                ctx.stroke();
-            }
+            if (el.st === 's') { ctx.strokeStyle = '#333'; ctx.lineWidth = 2 * sx; ctx.stroke(); }
 
             // Queue
-            if (el.style === 'round') {
+            if (el.st === 'r') {
                 ctx.beginPath();
-                ctx.moveTo(-bw/2 + 30*sx, -totalH/2 + bh);
-                ctx.lineTo(-bw/2 + 20*sx, -totalH/2 + bh + 12*sy);
-                ctx.lineTo(-bw/2 + 45*sx, -totalH/2 + bh);
-                ctx.closePath();
-                ctx.fill();
-            } else if (el.style === 'thought') {
+                ctx.moveTo(-bw/2 + 25*sx, -totalH/2 + bh);
+                ctx.lineTo(-bw/2 + 16*sx, -totalH/2 + bh + 10*sy);
+                ctx.lineTo(-bw/2 + 40*sx, -totalH/2 + bh);
+                ctx.closePath(); ctx.fill();
+            } else if (el.st === 'p') {
+                ctx.beginPath(); ctx.arc(-bw/2 + 22*sx, -totalH/2 + bh + 8*sy, 5*sx, 0, Math.PI*2); ctx.fill();
+                ctx.beginPath(); ctx.arc(-bw/2 + 12*sx, -totalH/2 + bh + 16*sy, 3*sx, 0, Math.PI*2); ctx.fill();
+            } else if (el.st === 's') {
                 ctx.beginPath();
-                ctx.arc(-bw/2 + 25*sx, -totalH/2 + bh + 10*sy, 6*sx, 0, Math.PI*2);
-                ctx.fill();
-                ctx.beginPath();
-                ctx.arc(-bw/2 + 14*sx, -totalH/2 + bh + 20*sy, 3.5*sx, 0, Math.PI*2);
-                ctx.fill();
-            } else if (el.style === 'sharp') {
-                ctx.beginPath();
-                ctx.moveTo(bw/2 - 30*sx, -totalH/2 + bh);
-                ctx.lineTo(bw/2 - 18*sx, -totalH/2 + bh + 9*sy);
-                ctx.lineTo(bw/2 - 40*sx, -totalH/2 + bh);
-                ctx.closePath();
-                ctx.fillStyle = '#333333';
-                ctx.fill();
+                ctx.moveTo(bw/2 - 25*sx, -totalH/2 + bh);
+                ctx.lineTo(bw/2 - 15*sx, -totalH/2 + bh + 8*sy);
+                ctx.lineTo(bw/2 - 35*sx, -totalH/2 + bh);
+                ctx.closePath(); ctx.fillStyle = '#333'; ctx.fill();
             }
 
-            // Texte
-            ctx.fillStyle = el.color;
-            ctx.font = `${el.fontSize * sx}px ${el.font}`;
+            // Texte bulle
+            ctx.fillStyle = el.clr;
+            ctx.font = el.fs * sx + 'px ' + el.font;
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            // Gestion du retour à la ligne simple
-            const words = el.text.split(' ');
-            const maxW = (bw - 28*sx);
-            const lines = [];
-            let line = '';
-            words.forEach(w => {
-                const test = line ? line + ' ' + w : w;
-                if (ctx.measureText(test).width > maxW && line) {
-                    lines.push(line); line = w;
-                } else line = test;
-            });
-            if (line) lines.push(line);
-            const lh = el.fontSize * 1.35 * sx;
-            const startY = -((lines.length - 1) * lh) / 2;
-            lines.forEach((l, i) => ctx.fillText(l, 0, startY + i * lh));
+            var lines = wrapTxt(ctx, el.text, bw - 24*sx);
+            var lh = el.fs * 1.3 * sx;
+            var startY = -((lines.length - 1) * lh) / 2;
+            for (var j = 0; j < lines.length; j++) ctx.fillText(lines[j], 0, startY + j * lh);
 
-        } else if (el.type === 'text') {
-            ctx.fillStyle = el.color;
-            ctx.font = `${el.fontSize * sx}px ${el.font}`;
+        } else if (el.type === 'tx') {
+            ctx.fillStyle = el.clr;
+            ctx.font = el.fs * sx + 'px ' + el.font;
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText(el.text, 0, 0);
         }
-
         ctx.restore();
-    });
+    }
 
-    // Téléchargement
-    const a = document.createElement('a');
+    var a = document.createElement('a');
     a.download = 'carte-postale.png';
     a.href = canvas.toDataURL('image/png');
     a.click();
-    toast('Carte postale telechargee !');
+    toast('Carte postale téléchargée !');
     vib(10);
 }
 
-// === Utilitaires ===
-function vib(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch(_){} }
+function drawRR(ctx, x, y, w, h, r) {
+    r = Math.min(r, w/2, h/2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+}
 
-function toast(msg, dur) {
-    dur = dur || 2200;
-    document.querySelectorAll('.toast').forEach(t => t.remove());
-    const t = document.createElement('div');
-    t.className = 'toast'; t.textContent = msg;
+function wrapTxt(ctx, text, maxW) {
+    var words = text.split(' ');
+    var lines = [], line = '';
+    for (var i = 0; i < words.length; i++) {
+        var test = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(test).width > maxW && line) {
+            lines.push(line); line = words[i];
+        } else line = test;
+    }
+    if (line) lines.push(line);
+    return lines.length ? lines : [''];
+}
+
+// === Utilitaires ===
+function findEl(id) {
+    for (var i = 0; i < els.length; i++) { if (els[i].id === id) return els[i]; }
+    return null;
+}
+function vib(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch(e){} }
+function toast(msg) {
+    var old = document.querySelector('.toast'); if (old) old.remove();
+    var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
     document.body.appendChild(t);
-    requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('show')));
-    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, dur);
+    setTimeout(function() { t.classList.add('show'); }, 10);
+    setTimeout(function() { t.classList.remove('show'); setTimeout(function() { t.remove(); }, 300); }, 2200);
 }
 
 // === Démarrage ===
